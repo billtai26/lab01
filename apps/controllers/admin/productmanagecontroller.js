@@ -16,7 +16,12 @@ router.post("/insert-product", async function(req,res){
     var cate = new Category();
     cate.Name = "category 1";
     var result =  await productService.insertProduct(pro, cate);
-    res.json({status: true, message:""});
+    // --- SỬA Ở ĐÂY: Kiểm tra kết quả ---
+    if(result == true){
+        res.json({status: true, message: "Thêm thành công"});
+    } else {
+        res.json({status: false, message: "Thêm thất bại, xem log server để biết chi tiết"});
+    }
 });
 router.get("/", function(req,res){
     res.render("admin/productmanage.ejs");

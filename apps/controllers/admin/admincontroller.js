@@ -2,6 +2,7 @@ var express = require("express");
 var router = express.Router();
 var User = require("../../model/user")
 
+router.use("/productmanage", require(__dirname + "/productmanagecontroller"));
 
 router.get("/", function(req,res){
    res.json({"message": "this is admin page"});

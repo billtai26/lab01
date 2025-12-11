@@ -15,18 +15,20 @@ class ProductService{
         this.categoryRepository = new CategoryRepository(this.database,this.session);
     }
     async insertProduct(product,category){
-        try{
+        //try{
             var categoryResult = await this.categoryRepository.insertCategory(category);
             product.CategoryId = categoryResult.insertedId;
             var result =  await this.productRepository.insertProduct(product);
-            this.session.commitTransaction();
+            await this.session.commitTransaction();
             this.session.endSession();
             return true;
-        }catch(error){
+        //}catch(error){
+            // --- SỬA Ở ĐÂY: In lỗi ra để biết tại sao sai ---
+            console.log("Lỗi transaction:", error);
             await this.session.abortTransaction();
             this.session.endSession();
             return false;
-        }
+        //}
     }
 
 
