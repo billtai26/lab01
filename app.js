@@ -14,7 +14,17 @@ app.set("views",__dirname + "/apps/views");
 app.set("view engine", "ejs");
 app.use("/static", express.static(__dirname + "/public"));
 
+var {Server} = require('socket.io');
+var ChatSocket = require(global.__basedir +  '/apps/controllers/ChatSocket');
 
 var server = app.listen(3000, function(){
    console.log("server is running");
 });
+
+
+const io = new Server(server, {
+    cors: {
+        origin: '*'
+    }
+});
+new ChatSocket(io);

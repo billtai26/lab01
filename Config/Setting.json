@@ -3,5 +3,8 @@
       "username": "pxanhtai",
       "password": "e8a4uZ4BlUmTmFyC",
       "database":"Demo"
+   },
+   "jwt": {
+    "secret":"goK!pusp6ThEdURUtRenOwUhAsWUCLheBazl!uJLPlS8EbreWLdrupIwabRAsiBu"
    }
 }
